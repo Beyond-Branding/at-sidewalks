@@ -6,7 +6,7 @@ import axios from "axios";
 export const getPosts = async (
   params = {
     per_page: 10,
-  } as any
+  } as any,
 ): Promise<Blog[]> => {
   const categories = await getCategories();
   let response = wp.posts();
@@ -37,7 +37,7 @@ export const getPosts = async (
         description: blog.excerpt.rendered,
         categories: [],
       };
-    })
+    }),
   );
 };
 
@@ -65,7 +65,7 @@ export const getStickyPosts = async (params = {}): Promise<Blog[]> => {
         description: blog.excerpt.rendered,
         categories: blogCategories,
       };
-    })
+    }),
   );
 };
 

@@ -31,7 +31,7 @@ export default function BlogBanner({
                 className="mb-2 font-medium text-3xl"
                 suppressHydrationWarning
                 dangerouslySetInnerHTML={{
-                  __html: blog?.title?.rendered || "",
+                  __html: blog?.title || "",
                 }}
               ></h2>
               <div

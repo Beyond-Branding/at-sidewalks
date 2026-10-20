@@ -1,28 +1,20 @@
+import { getBlogs, searchBlogs } from "@/controllers/shopify/blogs.controller";
 import { wp } from "@/lib/wp-client";
 import { NextApiRequest, NextApiResponse } from "next";
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse
+  res: NextApiResponse,
 ) {
   if (req.method === "GET") {
     /* Return all blogs */
     const search = req.query.search as string;
-    let blogs = [];
-    if (search) {
-      /* Return the blogs */
-      blogs = await wp.posts().search(search);
-    } else {
-      /* Return the blogs */
-      blogs = await wp.posts().get();
-    }
 
-    for (const blog of blogs) {
-      const image = await wp.media().id(blog.featured_media);
-      blog.image = image?.source_url;
-    }
+    const blogs = await searchBlogs(search);
 
-    return res.status(200).json({ blogs });
+    console.log(JSON.stringify(blogs));
+
+    res.status(200).json(blogs?.blogs ?? []);
   }
 
   /* Default sent error for invalid method */

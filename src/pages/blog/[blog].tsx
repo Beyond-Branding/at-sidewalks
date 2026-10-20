@@ -4,9 +4,13 @@ import { MoreStories } from "@/components/blog/more-stories";
 import Layout from "@/components/common/layout";
 import { getAuthor, getCommonData } from "@/controllers/common.controller";
 import { getMedia } from "@/controllers/media.controller";
-import { getPost, getPosts } from "@/controllers/posts.controller";
+import {
+  getBlogPost,
+  getBlogPostsForBlog,
+} from "@/controllers/shopify/blogs.controller";
 import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import Head from "next/head";
+import { getBlogs } from "@/controllers/shopify/blogs.controller";
 
 export const getStaticPaths: GetStaticPaths = async () => {
   return {
@@ -21,26 +25,17 @@ export const getStaticProps = (async (context) => {
   /* Page specific data */
   try {
     const { blog: blogId } = context.params as { blog: string };
-    const blog = await getPost(+blogId);
 
-    const author = await getAuthor(+blog.author);
-    const coverImage = await getMedia(+blog.featured_media);
-
-    /* Similar posts */
-    const similarPosts = await getPosts({
-      per_page: 2,
-      page: 1,
-      categories: blog?.categories?.at(0) || [],
-      exclude: blogId,
-    });
+    const blog = await getBlogPost(blogId);
+    const similarPosts = (await getBlogPostsForBlog(blog?.blog?.handle)).filter(
+      (blog) => blog.handle !== blogId,
+    );
 
     return {
-      revalidate: 60,
+      revalidate: 1,
       props: {
         footer,
         blog,
-        author,
-        coverImage,
         similarPosts,
       },
     };
@@ -64,10 +59,10 @@ export default function BlogPage(
         <div>
           <BlogBanner
             blog={props?.blog || ""}
-            author={props?.author || ""}
-            coverImage={props?.coverImage || ""}
+            author={props?.blog?.authorV2 || ""}
+            coverImage={props?.blog?.image?.url || ""}
           />
-          <BlogContent content={props?.blog?.content?.rendered || ""} />
+          <BlogContent content={props?.blog?.contentHtml || ""} />
 
           {props?.similarPosts?.length > 0 && (
             <MoreStories blogs={props.similarPosts} />

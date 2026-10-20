@@ -6,14 +6,14 @@ function Blog({ blog }: { blog: any }) {
       <div className="flex-1 w-full h-full">
         <img
           className="w-full h-full object-cover"
-          src={blog.image}
+          src={blog.image?.url}
           alt="Story"
           width={500}
           height={333}
         />
       </div>
 
-      <Link href={`/blog/${blog.id}`}>
+      <Link href={`/blog/${blog.handle}`}>
         <div className="space-y-2 mt-6">
           <h4
             className="font-medium hover:underline"
@@ -26,7 +26,7 @@ function Blog({ blog }: { blog: any }) {
             className="hover:underline"
             suppressHydrationWarning
             dangerouslySetInnerHTML={{
-              __html: blog.description || "",
+              __html: blog.excerpt || "",
             }}
           ></p>
         </div>

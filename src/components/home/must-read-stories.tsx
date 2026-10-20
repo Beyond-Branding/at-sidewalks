@@ -16,14 +16,14 @@ export function BlogCard({ className, blog }: BlogProps) {
     <div className="min-w-[354px] max-w-screen">
       <div
         className="w-full h-[80%] overflow-hidden cursor-pointer"
-        onClick={() => router.push(`/blog/${blog.id}`)}
+        onClick={() => router.push(`/blog/${blog.handle}`)}
       >
         <img
           className="w-full h-full object-cover"
-          src={blog.image}
+          src={blog.image?.url}
           alt=""
-          width={800}
-          height={1067}
+          width={blog?.image?.width}
+          height={blog?.image?.height}
           draggable={false}
         />
       </div>
@@ -35,7 +35,7 @@ export function BlogCard({ className, blog }: BlogProps) {
             <span
               suppressHydrationWarning
               dangerouslySetInnerHTML={{
-                __html: blog.categories?.at(0) || "",
+                __html: blog.blog?.title || "",
               }}
             ></span>
           </div>
@@ -44,7 +44,7 @@ export function BlogCard({ className, blog }: BlogProps) {
           <div>
             <a
               className="text-black hover:text-[#f5acc8] decoration-[#f5acc8] underline underline-offset-4 transition-all duration-300"
-              href=""
+              href={`/blog/${blog.handle}`}
             >
               read now
             </a>

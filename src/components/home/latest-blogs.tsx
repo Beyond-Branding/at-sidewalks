@@ -22,15 +22,15 @@ export function BlogCard({
       >
         <img
           className="w-full h-full object-cover"
-          src={blog.image}
+          src={blog.image?.url}
           alt=""
-          width={800}
-          height={1067}
+          width={blog.image?.width}
+          height={blog.image?.height}
           draggable={false}
         />
       </div>
 
-      <Link href={`/blog/${blog.id}`}>
+      <Link href={`/blog/${blog.handle}`}>
         <div className="space-y-2 mt-4 text-center">
           <h4
             className="font-medium text-black hover:text-[#f5acc8] decoration-[#f5acc8] hover:underline underline-offset-4 transition-all duration-300"

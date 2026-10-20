@@ -78,17 +78,17 @@ export default function SearchDrawer({ isOpen, onClose }: any) {
             )}
 
             {!isLoading &&
-              data?.blogs?.map((blog: any) => (
+              data?.map((blog: any) => (
                 <Link
                   key={blog?.id}
-                  href={`/blog/${blog?.id}`}
+                  href={`/blog/${blog?.handle}`}
                   className="block"
                 >
                   <div className="flex gap-6">
                     <div className="w-28 h-36 overflow-hidden">
                       <img
                         className="w-full h-full object-cover"
-                        src={blog.image}
+                        src={blog.image?.url}
                         alt="Blog Image"
                       />
                     </div>
@@ -96,13 +96,13 @@ export default function SearchDrawer({ isOpen, onClose }: any) {
                       <h3
                         className="pb-2 font-medium"
                         dangerouslySetInnerHTML={{
-                          __html: blog?.title?.rendered,
+                          __html: blog?.title,
                         }}
                       ></h3>
                       <p
                         className="text-sm"
                         dangerouslySetInnerHTML={{
-                          __html: blog?.excerpt?.rendered,
+                          __html: blog?.excerpt,
                         }}
                       ></p>
                     </div>

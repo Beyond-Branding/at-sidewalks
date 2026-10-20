@@ -7,15 +7,21 @@ import { MustReadStories } from "@/components/home/must-read-stories";
 import { GetStaticProps, InferGetStaticPropsType } from "next";
 import { getCommonData } from "@/controllers/common.controller";
 import { getPosts, getStickyPosts } from "@/controllers/posts.controller";
+import { getBlogs as getShopifyBlogs } from "@/controllers/shopify/blogs.controller";
 
 export const getStaticProps = (async () => {
   const { footer } = await getCommonData();
 
-  const latestBlogs = await getPosts();
-  const stickyBlogs = await getStickyPosts();
-  const mustReadStories = await getPosts({
-    tags: 240,
-    per_page: 100,
+  const latestBlogs = await getShopifyBlogs({
+    first: 10,
+  });
+  const stickyBlogs = await getShopifyBlogs({
+    first: 4,
+    tags: ["featured"],
+  });
+  const mustReadStories = await getShopifyBlogs({
+    first: 10,
+    tags: ["must read"],
   });
 
   return {
@@ -30,7 +36,7 @@ export const getStaticProps = (async () => {
 }) satisfies GetStaticProps<any>;
 
 export default function HomePage(
-  props: InferGetStaticPropsType<typeof getStaticProps>
+  props: InferGetStaticPropsType<typeof getStaticProps>,
 ) {
   return (
     <Layout footer={props.footer}>
