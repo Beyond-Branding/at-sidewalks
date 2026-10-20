@@ -1,26 +1,28 @@
 import { ScrollContainer } from "react-indiana-drag-scroll";
 import "react-indiana-drag-scroll/dist/style.css";
 import { ShopNowBar } from "../common/shop-now-bar";
-import { Blog } from "@/constants/blogs";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { ShopifyBlogPost } from "@/lib/shopify-client";
+import Image from "next/image";
 
 export function BlogCard({
   blog,
   className = "min-w-[354px]",
 }: {
-  blog: Blog;
+  blog: ShopifyBlogPost;
   className?: string;
 }) {
   const router = useRouter();
 
   return (
     <div className={className}>
-      <div
+      <button
+        type="button"
         className="h-[80%] overflow-hidden cursor-pointer"
-        onClick={() => router.push(`/blog/${blog.id}`)}
+        onClick={() => router.push(`/blog/${blog.handle}`)}
       >
-        <img
+        <Image
           className="w-full h-full object-cover"
           src={blog.image?.url}
           alt=""
@@ -28,7 +30,7 @@ export function BlogCard({
           height={blog.image?.height}
           draggable={false}
         />
-      </div>
+      </button>
 
       <Link href={`/blog/${blog.handle}`}>
         <div className="space-y-2 mt-4 text-center">
@@ -45,7 +47,7 @@ export function BlogCard({
   );
 }
 
-export function LastestBlogs({ blogs }: { blogs: Blog[] }) {
+export function LastestBlogs({ blogs }: { blogs: ShopifyBlogPost[] }) {
   return (
     <div className="px-6 h-fit">
       <ShopNowBar ctaText="view more">

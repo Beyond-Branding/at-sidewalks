@@ -4,11 +4,9 @@ import { LastestBlogs } from "@/components/home/latest-blogs";
 import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import { getCommonData } from "@/controllers/common.controller";
 import Layout from "@/components/common/layout";
-import { categories } from "@/constants/categories";
-import { getCategory } from "@/controllers/categories.controller";
-import { getMedia } from "@/controllers/media.controller";
-import { getPosts } from "@/controllers/posts.controller";
 import React, { useRef } from "react";
+import { getBlog } from "@/controllers/shopify/blogs.controller";
+import { getBlogPostsForBlog } from "@/controllers/shopify/posts.controller";
 
 export const getStaticPaths: GetStaticPaths = async () => {
   return {
@@ -18,37 +16,24 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps = (async (context) => {
-  const { footer } = await getCommonData();
+  const { category: categoryHandle } = context.params as { category: string };
+  const category = await getBlog(categoryHandle);
 
-  const { category: categoryId } = context.params as { category: string };
-  const category = await getCategory(+categoryId);
+  if (!category) return { notFound: true };
 
-  const coverImage = category?.acf?.category_image
-    ? await getMedia(category?.acf?.category_image)
-    : null;
-
-  const blogs = await getPosts({
-    categories: categoryId,
-    per_page: 100,
-  });
+  const blogs = await getBlogPostsForBlog(category?.handle);
 
   return {
     revalidate: 60,
     props: {
-      footer,
-      category: {
-        id: categoryId,
-        title: category?.name,
-        description: category?.description,
-        image: coverImage,
-      },
+      category,
       blogs,
     },
   };
 }) satisfies GetStaticProps<any>;
 
 export default function CategoryPage(
-  props: InferGetStaticPropsType<typeof getStaticProps>
+  props: InferGetStaticPropsType<typeof getStaticProps>,
 ) {
   const router = useRouter();
 
@@ -64,14 +49,16 @@ export default function CategoryPage(
 
   if (router.isFallback) {
     return (
-      <Layout footer={props.footer}>
-        <div className="min-h-screen flex items-center justify-center">Loading...</div>
+      <Layout>
+        <div className="flex justify-center items-center min-h-screen">
+          Loading...
+        </div>
       </Layout>
     );
   }
 
   return (
-    <Layout footer={props.footer}>
+    <Layout>
       <div>
         <section id="hero-section" className="-top-18 relative h-screen">
           <div className="z-10 absolute inset-0 flex justify-center items-center bg-transparent">
@@ -88,24 +75,28 @@ export default function CategoryPage(
                   className="mx-auto max-w-[45ch]"
                   suppressHydrationWarning
                   dangerouslySetInnerHTML={{
-                    __html: props?.category?.description || "",
+                    __html: props?.category?.description?.value || "",
                   }}
                 ></p>
               </div>
 
               <div className="space-y-4">
-                <a href="#blogs" onClick={scrollToBlogs} aria-label="Read more - scroll to blogs">
+                <a
+                  href="#blogs"
+                  onClick={scrollToBlogs}
+                  aria-label="Read more - scroll to blogs"
+                >
                   <Button>Read More</Button>
                 </a>
               </div>
             </div>
           </div>
 
-          {props?.category?.image ? (
+          {props?.category?.coverImage?.reference?.image ? (
             <div className="absolute inset-0">
               <img
                 className="w-full h-full object-cover"
-                src={props?.category?.image}
+                src={props?.category?.coverImage?.reference?.image?.url}
                 alt={props?.category?.title || "Category hero"}
                 height={2048}
                 width={1365}
@@ -124,9 +115,9 @@ export default function CategoryPage(
           )}
         </section>
 
-        {props?.blogs?.length > 0 && (
+        {props?.blogs?.posts?.length > 0 && (
           <div id="blogs" ref={blogsRef}>
-            <LastestBlogs blogs={props.blogs} />
+            <LastestBlogs blogs={props.blogs?.posts} />
           </div>
         )}
       </div>

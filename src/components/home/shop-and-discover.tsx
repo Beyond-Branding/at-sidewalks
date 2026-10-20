@@ -6,9 +6,11 @@ import { Blog } from "@/constants/blogs";
 import { useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { ShopifyBlogPost } from "@/lib/shopify-client";
+import Image from "next/image";
 
 export interface ShopReadAndDiscoverProps {
-  blogs: Blog[];
+  blogs: ShopifyBlogPost[];
 }
 
 export function ShopReadAndDiscover({ blogs }: ShopReadAndDiscoverProps) {
@@ -16,7 +18,7 @@ export function ShopReadAndDiscover({ blogs }: ShopReadAndDiscoverProps) {
 
   const [blogOne, blogTwo, blogThree, blogFour] = useMemo(
     () => [blogs[0], blogs[1], blogs[2], blogs[3]],
-    [blogs]
+    [blogs],
   );
 
   if (blogs.length !== 4) {
@@ -36,9 +38,14 @@ export function ShopReadAndDiscover({ blogs }: ShopReadAndDiscoverProps) {
           <div className="min-w-56 h-full">
             <div
               className="cursor-pointer"
-              onClick={() => router.push(`/blog/${blogOne.id}`)}
+              onClick={() => router.push(`/blog/${blogOne.handle}`)}
             >
-              <img src={blogOne.image} alt={""} width={800} height={1067} />
+              <Image
+                src={blogOne.image?.url}
+                alt={""}
+                width={blogOne.image?.width}
+                height={blogOne.image?.height}
+              />
             </div>
             <div className="space-y-2 mt-4 text-center">
               <Link href={`/blog/${blogOne.id}`}>
@@ -59,12 +66,17 @@ export function ShopReadAndDiscover({ blogs }: ShopReadAndDiscoverProps) {
             <div>
               <div
                 className="cursor-pointer"
-                onClick={() => router.push(`/blog/${blogTwo.id}`)}
+                onClick={() => router.push(`/blog/${blogTwo.handle}`)}
               >
-                <img src={blogTwo.image} alt={""} width={800} height={1067} />
+                <Image
+                  src={blogTwo.image?.url}
+                  alt={""}
+                  width={blogTwo.image?.width}
+                  height={blogTwo.image?.height}
+                />
               </div>
               <div className="flex gap-2 my-2">
-                <Link href={`/blog/${blogTwo.id}`}>
+                <Link href={`/blog/${blogTwo.handle}`}>
                   <div
                     className="mx-auto font-medium text-black hover:text-[#f5acc8] text-center decoration-[#f5acc8] hover:underline underline-offset-4 transition-all duration-300"
                     suppressHydrationWarning
@@ -80,12 +92,17 @@ export function ShopReadAndDiscover({ blogs }: ShopReadAndDiscoverProps) {
             <div className="order-1 md:order-2">
               <div
                 className="cursor-pointer"
-                onClick={() => router.push(`/blog/${blogThree.id}`)}
+                onClick={() => router.push(`/blog/${blogThree.handle}`)}
               >
-                <img src={blogThree.image} alt={""} width={800} height={1067} />
+                <Image
+                  src={blogThree.image?.url}
+                  alt={""}
+                  width={blogThree.image?.width}
+                  height={blogThree.image?.height}
+                />
               </div>
               <div className="flex gap-2 my-2">
-                <Link href={`/blog/${blogThree.id}`}>
+                <Link href={`/blog/${blogThree.handle}`}>
                   <div
                     className="flex justify-center items-center gap-1 font-medium text-black hover:text-[#f5acc8] text-center decoration-[#f5acc8] hover:underline underline-offset-4 transition-all duration-300"
                     suppressHydrationWarning
@@ -102,12 +119,12 @@ export function ShopReadAndDiscover({ blogs }: ShopReadAndDiscoverProps) {
         {/* Right side large blog */}
         <div className="relative">
           <div className="absolute inset-0">
-            <img
+            <Image
               className="bg-center size-full object-cover"
-              src={blogFour.image}
+              src={blogFour.image?.url}
               alt="Hero Card"
-              width={1920}
-              height={1080}
+              width={blogFour.image?.width}
+              height={blogFour.image?.height}
             />
           </div>
 
@@ -120,7 +137,7 @@ export function ShopReadAndDiscover({ blogs }: ShopReadAndDiscoverProps) {
               }}
             ></h3>
             <div>
-              <Link href={`/blog/${blogFour.id}`}>
+              <Link href={`/blog/${blogFour.handle}`}>
                 <Button>read now</Button>
               </Link>
             </div>

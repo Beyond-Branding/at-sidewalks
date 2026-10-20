@@ -1,31 +1,8 @@
 import Layout from "@/components/common/layout";
-import { getCommonData } from "@/controllers/common.controller";
-import { getPage } from "@/controllers/page.controller";
-import { GetStaticProps, InferGetStaticPropsType } from "next";
 
-export const getStaticProps = (async (context) => {
-  const { footer } = await getCommonData();
-
-  /* Page specific data */
-  const privacyPolicy = await getPage({
-    slug: "privacy-policy",
-  });
-
-  console.log(privacyPolicy);
-
-  return {
-    revalidate: 60,
-    props: {
-      footer,
-    },
-  };
-}) satisfies GetStaticProps<any>;
-
-export default function PrivacyPolicyPage({
-  footer,
-}: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function PrivacyPolicyPage() {
   return (
-    <Layout footer={footer}>
+    <Layout>
       <section className="mx-auto px-6 py-12 text-gray-800 text-sm leading-relaxed container">
         <div className="space-y-6 mx-auto max-w-5xl">
           <h1 className="mb-4 font-semibold text-lg">Privacy Policy</h1>

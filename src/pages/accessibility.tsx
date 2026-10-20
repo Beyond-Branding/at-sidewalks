@@ -1,26 +1,10 @@
 // pages/terms-of-use.tsx
 import Head from "next/head";
 import Layout from "@/components/common/layout";
-import { getCommonData } from "@/controllers/common.controller";
-import { GetStaticProps, InferGetStaticPropsType } from "next";
-import React from "react";
 
-export const getStaticProps = (async () => {
-  const { footer } = await getCommonData();
-
-  return {
-    revalidate: 60,
-    props: {
-      footer,
-    },
-  };
-}) satisfies GetStaticProps<any>;
-
-export default function AccessibilityPage(
-  props: InferGetStaticPropsType<typeof getStaticProps>
-) {
+export default function AccessibilityPage() {
   return (
-    <Layout footer={props.footer}>
+    <Layout>
       <Head>
         <title>Terms of Use | SideWalks</title>
       </Head>

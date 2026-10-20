@@ -6,20 +6,18 @@ import { MustReadStories } from "@/components/home/must-read-stories";
 
 import { GetStaticProps, InferGetStaticPropsType } from "next";
 import { getCommonData } from "@/controllers/common.controller";
-import { getPosts, getStickyPosts } from "@/controllers/posts.controller";
-import { getBlogs as getShopifyBlogs } from "@/controllers/shopify/blogs.controller";
+import { getBlogPosts } from "@/controllers/shopify/posts.controller";
 
 export const getStaticProps = (async () => {
-  const { footer } = await getCommonData();
-
-  const latestBlogs = await getShopifyBlogs({
+  const latestBlogs = await getBlogPosts({
     first: 10,
   });
-  const stickyBlogs = await getShopifyBlogs({
+
+  const stickyBlogs = await getBlogPosts({
     first: 4,
     tags: ["featured"],
   });
-  const mustReadStories = await getShopifyBlogs({
+  const mustReadStories = await getBlogPosts({
     first: 10,
     tags: ["must read"],
   });
@@ -27,7 +25,6 @@ export const getStaticProps = (async () => {
   return {
     revalidate: 60,
     props: {
-      footer,
       latestBlogs,
       stickyBlogs,
       mustReadStories,
@@ -39,12 +36,12 @@ export default function HomePage(
   props: InferGetStaticPropsType<typeof getStaticProps>,
 ) {
   return (
-    <Layout footer={props.footer}>
+    <Layout>
       <div>
         <HeroCard />
-        <LastestBlogs blogs={props.latestBlogs} />
-        <ShopReadAndDiscover blogs={props.stickyBlogs} />
-        <MustReadStories blogs={props.mustReadStories} />
+        <LastestBlogs blogs={props.latestBlogs?.posts} />
+        <ShopReadAndDiscover blogs={props.stickyBlogs?.posts} />
+        <MustReadStories blogs={props.mustReadStories?.posts} />
       </div>
     </Layout>
   );

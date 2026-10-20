@@ -52,7 +52,7 @@ export function NavLinkWithPopover() {
             {categories.map((category) => (
               <NavLinkWithImage
                 key={category.title}
-                href={`/category/${category.id}`}
+                href={`/category/${category.handle}`}
                 image={category.image}
                 title={category.title}
               />
@@ -73,7 +73,7 @@ export function Header() {
   useEffect(() => {
     const section = document.querySelector("#hero-section");
     const observer = new IntersectionObserver(([entry]) =>
-      setIsTransparent(entry.isIntersecting)
+      setIsTransparent(entry.isIntersecting),
     );
 
     if (section) observer.observe(section);

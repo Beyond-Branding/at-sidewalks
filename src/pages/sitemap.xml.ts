@@ -3,12 +3,7 @@ import type { GetServerSideProps } from "next";
 const SITE_URL = "https://atsidewalks.com";
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const urls = [
-    "/",
-    "/about",
-    "/blogs",
-    "/category/124",
-  ];
+  const urls = ["/", "/about", "/blogs", "/category/124"];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -19,7 +14,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     <loc>${SITE_URL}${url}</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>`
+  </url>`,
     )
     .join("")}
 </urlset>`;

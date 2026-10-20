@@ -3,32 +3,32 @@ import { AboutContent } from "@/components/about/about-content";
 import { Testimonials } from "@/components/about/testimonials";
 import Layout from "@/components/common/layout";
 import { getCommonData } from "@/controllers/common.controller";
-import { wp } from "@/lib/wp-client";
+import { getAuthor } from "@/controllers/shopify/metaobjects.controller";
 import { GetStaticProps, InferGetStaticPropsType } from "next";
 
 export const getStaticProps = (async (context) => {
   const { footer } = await getCommonData();
 
   /* Page specific data */
-  const about = await wp.pages().id(4862);
+  const about = await getAuthor();
 
   return {
     revalidate: 60,
     props: {
       footer,
-      about: about.content.rendered,
+      about,
     },
   };
 }) satisfies GetStaticProps<any>;
 
 export default function AboutPage(
-  props: InferGetStaticPropsType<typeof getStaticProps>
+  props: InferGetStaticPropsType<typeof getStaticProps>,
 ) {
   return (
-    <Layout footer={props.footer}>
+    <Layout>
       <div>
         <AboutBanner />
-        <AboutContent content={props.about} />
+        <AboutContent content={props.about?.description?.value || ""} />
         <Testimonials />
       </div>
     </Layout>

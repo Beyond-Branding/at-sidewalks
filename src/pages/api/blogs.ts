@@ -1,5 +1,4 @@
-import { getBlogs, searchBlogs } from "@/controllers/shopify/blogs.controller";
-import { wp } from "@/lib/wp-client";
+import { searchBlogs } from "@/controllers/shopify/blogs.controller";
 import { NextApiRequest, NextApiResponse } from "next";
 
 export default async function handler(
@@ -11,10 +10,7 @@ export default async function handler(
     const search = req.query.search as string;
 
     const blogs = await searchBlogs(search);
-
-    console.log(JSON.stringify(blogs));
-
-    res.status(200).json(blogs?.blogs ?? []);
+    res.status(200).json(blogs?.posts ?? []);
   }
 
   /* Default sent error for invalid method */

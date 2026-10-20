@@ -1,7 +1,4 @@
-import {
-  adobeCarlsonProFont,
-  neueuHaasDisplayProFont,
-} from "@/assets/config/fonts";
+import { neueuHaasDisplayProFont } from "@/assets/config/fonts";
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {

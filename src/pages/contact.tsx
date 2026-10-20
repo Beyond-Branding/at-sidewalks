@@ -6,17 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import React from "react";
 
-export const getStaticProps = (async () => {
-  const { footer } = await getCommonData();
-
-  return {
-    revalidate: 60,
-    props: {
-      footer,
-    },
-  };
-}) satisfies GetStaticProps<any>;
-
 function InstagramIcon() {
   return (
     <Image
@@ -94,14 +83,8 @@ export function ContactForm() {
       <div className="mx-auto mt-14 max-w-[720px]">
         <form className="flex flex-col gap-4">
           <div className="flex gap-4">
-            <input
-              placeholder="Name"
-              className="px-4 py-2 border w-1/2"
-            />
-            <input
-              placeholder="Email*"
-              className="px-4 py-2 border w-1/2"
-            />
+            <input placeholder="Name" className="px-4 py-2 border w-1/2" />
+            <input placeholder="Email*" className="px-4 py-2 border w-1/2" />
           </div>
 
           <input
@@ -123,11 +106,9 @@ export function ContactForm() {
   );
 }
 
-export default function ContactPageSplit(
-  props: InferGetStaticPropsType<typeof getStaticProps>
-) {
+export default function ContactPageSplit() {
   return (
-    <Layout footer={props.footer}>
+    <Layout>
       <section className="mx-auto mt-12 py-2 container" id="hero-section">
         <div className="w-full">
           <Image
@@ -144,7 +125,7 @@ export default function ContactPageSplit(
       <section className="mx-auto px-8 py-12 text-center container">
         <ContactForm />
 
-        <div className="mx-auto mb-16 max-w-[55ch] mt-16">
+        <div className="mx-auto mt-16 mb-16 max-w-[55ch]">
           <h2 className="mb-8 font-medium text-3xl uppercase">
             ADVERTISING & PARTNERSHIPS
           </h2>
@@ -152,9 +133,7 @@ export default function ContactPageSplit(
             className="mb-6 text-gray-700 text-center leading-relaxed"
             suppressHydrationWarning
             dangerouslySetInnerHTML={{
-              __html:
-                props?.footer?.advertising ||
-                `We love working with brands and businesses and are happy to create partnerships of all shapes and sizes. Please email: sidewalksstudio@gmail.com`,
+              __html: `We love working with brands and businesses and are happy to create partnerships of all shapes and sizes. Please email: sidewalksstudio@gmail.com`,
             }}
           />
         </div>
@@ -172,12 +151,12 @@ export default function ContactPageSplit(
                 <InstagramIcon />
               </Link>
               <Link
-                  href="https://yachna.substack.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                 <SubstackIcon />
-                </Link>
+                href="https://yachna.substack.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <SubstackIcon />
+              </Link>
               <Link
                 href="mailto:atsidewalks@gmail.com"
                 target="_blank"

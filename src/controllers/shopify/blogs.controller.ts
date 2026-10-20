@@ -1,98 +1,17 @@
-import { shopifyClient } from "@/lib/graphql-requests";
+import {
+  ShopifyBlog,
+  ShopifyBlogPost,
+  shopifyClient,
+  ShopifyPagination,
+} from "@/lib/shopify-client";
 import { gql } from "graphql-request";
 
-export const getBlogs = async (
-  params = {} as {
-    first?: number;
-    sortKey?: string;
-    tags?: string[];
-    after?: string;
-  },
-) => {
-  console.log(params);
-
-  const query = gql`
-    query GetBlogs(
-      $first: Int!
-      $sortKey: ArticleSortKeys!
-      $after: String
-      $query: String
-    ) {
-      articles(
-        first: $first
-        sortKey: $sortKey
-        reverse: true
-        after: $after
-        query: $query
-      ) {
-        nodes {
-          id
-          title
-          handle
-          tags
-          blog {
-            id
-            handle
-            title
-          }
-          image {
-            id
-            url
-            altText
-            height
-            width
-          }
-          blog {
-            id
-            handle
-            title
-          }
-          authorV2 {
-            name
-            bio
-            email
-          }
-        }
-        pageInfo {
-          hasNextPage
-          hasPreviousPage
-          startCursor
-          endCursor
-        }
-      }
-    }
-  `;
-
-  try {
-    const filters: string[] = [];
-
-    if (params.tags?.length) {
-      filters.push(...params.tags.map((tag) => `tag:${JSON.stringify(tag)}`));
-    }
-
-    const searchQuery = filters.length ? filters.join(" AND ") : null;
-
-    const response = await shopifyClient.request(query, {
-      first: params.first || 10,
-      sortKey: params.sortKey || "PUBLISHED_AT",
-      query: searchQuery,
-    });
-
-    if (!response.articles.nodes) return [];
-
-    return {
-      blogs: response.articles.nodes,
-      pagination: {
-        ...response.articles.pageInfo,
-      },
-    };
-  } catch (error) {
-    console.log(error);
-    return [];
-  }
-};
-
-export const searchBlogs = async (search: string) => {
+export const searchBlogs = async (
+  search: string,
+): Promise<{
+  posts: ShopifyBlogPost[];
+  pagination: ShopifyPagination | null;
+}> => {
   const query = gql`
     query SearchArticles($term: String!, $first: Int!, $after: String) {
       search(
@@ -141,17 +60,24 @@ export const searchBlogs = async (search: string) => {
       first: 10,
     });
 
-    if (!response.search.nodes) return [];
+    if (!response.search.nodes)
+      return {
+        posts: [],
+        pagination: null,
+      };
 
     return {
-      blogs: response.search.nodes,
+      posts: response.search.nodes,
       pagination: {
         ...response.search.pageInfo,
       },
     };
   } catch (error) {
     console.log(error);
-    return [];
+    return {
+      posts: [],
+      pagination: null,
+    };
   }
 };
 
@@ -195,42 +121,33 @@ export const getBlogPost = async (handle: string) => {
   return response.articles.nodes[0];
 };
 
-export const getBlogPostsForBlog = async (handle: string): Promise<any[]> => {
+export const getBlog = async (handle: string): Promise<ShopifyBlog | null> => {
   const query = gql`
-    query GetBlogArticles(
-      $blogHandle: String!
-      $first: Int!
-      $sortKey: ArticleSortKeys!
-      $query: String
-    ) {
-      blog(handle: $blogHandle) {
-        id
-        handle
-        title
-        articles(
-          first: $first
-          sortKey: $sortKey
-          reverse: true
-          query: $query
-        ) {
-          nodes {
-            id
-            title
-            handle
-            tags
-            publishedAt
-            image {
-              id
-              url
-              altText
-              height
-              width
+    query GetBlog($query: String!) {
+      blogs(first: 1, query: $query) {
+        nodes {
+          id
+          title
+          handle
+
+          coverImage: metafield(namespace: "custom", key: "coverImage") {
+            type
+            value
+            reference {
+              ... on MediaImage {
+                image {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
             }
-            authorV2 {
-              name
-              bio
-              email
-            }
+          }
+
+          description: metafield(namespace: "custom", key: "description") {
+            type
+            value
           }
         }
       }
@@ -239,16 +156,12 @@ export const getBlogPostsForBlog = async (handle: string): Promise<any[]> => {
 
   try {
     const response = await shopifyClient.request(query, {
-      first: 10,
-      sortKey: "PUBLISHED_AT",
-      blogHandle: handle,
+      query: `handle:${JSON.stringify(handle)}`,
     });
 
-    if (!response.blog.articles.nodes) return [];
-
-    return response.blog.articles.nodes;
+    return response.blogs.nodes[0];
   } catch (error) {
     console.log(error);
-    return [];
+    return null;
   }
 };

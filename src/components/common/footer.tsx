@@ -102,7 +102,7 @@ function MailIcon() {
   );
 }
 
-export function Footer({ content }: FooterProps) {
+export function Footer() {
   return (
     <footer>
       <div className="bg-rose-50 py-10 w-full">

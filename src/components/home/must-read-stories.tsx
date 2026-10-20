@@ -3,10 +3,11 @@ import "react-indiana-drag-scroll/dist/style.css";
 import { ShopNowBar } from "../common/shop-now-bar";
 import { Blog } from "@/constants/blogs";
 import { useRouter } from "next/router";
+import { ShopifyBlogPost } from "@/lib/shopify-client";
 
 export interface BlogProps {
   className?: string;
-  blog: Blog;
+  blog: ShopifyBlogPost;
 }
 
 export function BlogCard({ className, blog }: BlogProps) {
@@ -65,7 +66,7 @@ export function BlogCard({ className, blog }: BlogProps) {
 }
 
 export interface MustReadStoriesProps {
-  blogs: Blog[];
+  blogs: ShopifyBlogPost[];
 }
 
 export function MustReadStories({ blogs }: MustReadStoriesProps) {
