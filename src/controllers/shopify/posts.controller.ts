@@ -86,6 +86,7 @@ export const getBlogPosts = async (
       first: params.first || 10,
       sortKey: params.sortKey || "PUBLISHED_AT",
       query: searchQuery,
+      after: params.after,
     });
 
     if (!response.articles.nodes)

@@ -38,8 +38,9 @@ export default function BlogsPage({
       if (!res.ok) throw new Error("Failed to fetch blogs");
 
       const parsedResponse = await res.json();
+      console.log(parsedResponse);
 
-      setBlogs(parsedResponse.blogs);
+      setBlogs(parsedResponse.posts);
       setPagination(parsedResponse.pagination);
 
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -58,7 +59,7 @@ export default function BlogsPage({
         {/* Blog Grid */}
         <section className="gap-6 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4">
           {blogs.map((blog) => (
-            <BlogCard key={blog.id} blog={blog} />
+            <BlogCard key={blog.id} blog={blog} className="" />
           ))}
         </section>
 
