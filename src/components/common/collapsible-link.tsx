@@ -33,7 +33,7 @@ export function CollapsibleLink() {
                   width={100}
                 />
               </div>
-              <Link href={`/category/${category.id}`} className="lowercase">
+              <Link href={`/category/${category.handle}`} className="lowercase">
                 {category.title}
               </Link>
             </div>
